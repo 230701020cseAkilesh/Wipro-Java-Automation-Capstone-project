@@ -2,7 +2,7 @@
 
 A Java 17 and Maven training capstone demonstrating a hybrid automation framework using Selenium WebDriver, Page Object Model, Cucumber, TestNG, RestAssured and Appium.
 
-> **Important status note:** This repository is a starter implementation. API and browser tests require internet access. The Appium example is intentionally disabled until an Android emulator/device and Appium server are configured. Run the tests in your environment and update this README with the actual results before evaluation. Do not claim a test passed unless you have run it.
+
 
 ## Technology stack
 
