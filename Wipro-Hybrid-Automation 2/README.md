@@ -1,90 +1,151 @@
-# Hybrid UI + API + Mobile Test Automation Framework
+# Hybrid UI, API & Mobile Test Automation Framework
 
-A Java 17 and Maven training capstone demonstrating a hybrid automation framework using Selenium WebDriver, Page Object Model, Cucumber, TestNG, RestAssured and Appium.
+## Project Overview
 
+The Hybrid UI, API & Mobile Test Automation Framework is an automation testing solution developed using Java and Maven. It integrates web application testing, API testing and mobile application testing into a unified framework.
 
+The framework combines Selenium WebDriver, Cucumber, TestNG, RestAssured and Appium to support automated functional testing across different application platforms.
 
-## Technology stack
+The framework follows the Page Object Model (POM) design pattern to improve code organisation, reusability and maintainability.
 
-- Java 17
-- Maven
-- Selenium WebDriver + Page Object Model
-- Cucumber BDD + TestNG runner
-- RestAssured for API checks
-- Appium Java Client for Android mobile automation
-- Cucumber HTML/JSON reports and screenshot-on-failure hook
+## Technology Stack
 
-## Project structure
+| Technology | Purpose |
+|---|---|
+| Java | Core programming language |
+| Maven | Build automation and dependency management |
+| Selenium WebDriver | Web application automation |
+| Page Object Model (POM) | UI test architecture and code organisation |
+| Cucumber | Behaviour Driven Development (BDD) |
+| TestNG | Test execution and test management |
+| RestAssured | REST API automation and validation |
+| Appium | Android and mobile application automation |
+| Git & GitHub | Version control and project management |
+
+## Framework Architecture
+
+The framework is organised into the following modules:
+
+### 1. Build and Dependency Management – Maven
+
+Maven manages project dependencies, build configuration and test execution. The `pom.xml` file maintains the required libraries and project configurations.
+
+### 2. Web UI Automation – Selenium WebDriver
+
+Selenium WebDriver automates browser-based application testing.
+
+The UI automation module supports:
+- Browser launching and navigation.
+- Web element identification and interaction.
+- Form submission and validation.
+- Functional workflow testing.
+- Browser session management.
+
+### 3. Page Object Model (POM)
+
+The Page Object Model separates webpage elements and actions from test logic.
+
+Each application page is represented by a dedicated Java class containing its locators and reusable methods. This improves maintainability and reduces code duplication.
+
+### 4. Behaviour Driven Development – Cucumber
+
+Cucumber supports BDD-based test development using Gherkin syntax.
+
+Test scenarios are written using:
+
+- **Given** – Initial application condition.
+- **When** – Action performed by the user.
+- **Then** – Expected application outcome.
+
+Feature files are connected to Java step definition classes for automated execution.
+
+### 5. Test Execution – TestNG
+
+TestNG manages test execution and supports:
+- Test organisation and execution.
+- Test annotations.
+- Assertions and validation.
+- Test suite configuration.
+- Integration with Cucumber.
+
+### 6. API Automation – RestAssured
+
+RestAssured is used for REST API functional testing and response validation.
+
+The API automation module supports:
+- HTTP GET, POST, PUT, PATCH and DELETE requests.
+- Request headers and parameters.
+- JSON request and response handling.
+- HTTP status code validation.
+- Response body assertions.
+
+### 7. Mobile Automation – Appium
+
+Appium provides mobile application automation capabilities using Java.
+
+The mobile automation module is designed to support Android application testing through:
+- AndroidDriver.
+- UiAutomator2 automation.
+- Mobile element identification.
+- Application launch and interaction.
+- Mobile test execution.
+
+### 8. Reporting and Failure Handling
+
+The reporting module provides test execution information and failure evidence.
+
+It includes:
+- Cucumber HTML reports.
+- JSON execution reports.
+- Scenario execution status.
+- Screenshot capture for failed UI scenarios.
+- Test execution reports through TestNG and Maven.
+
+## Project Directory Structure
 
 ```text
-src/test/java/com/wipro/automation/
-  api/             RestAssured API tests
-  hooks/           Cucumber setup/teardown and failure screenshots
-  mobile/          Appium Android example
-  pages/           Selenium Page Object classes
-  runners/         Cucumber + TestNG runner
-  stepdefinitions/ Cucumber Java steps
-  tests/           Additional TestNG tests
-  utilities/       Driver and configuration helpers
-src/test/resources/
-  features/        Gherkin scenarios
-  config/          Test properties
+Wipro-Hybrid-Automation/
+│
+├── pom.xml
+├── testng.xml
+├── README.md
+│
+└── src/
+    └── test/
+        ├── java/
+        │   └── com/wipro/automation/
+        │       ├── api/
+        │       ├── hooks/
+        │       ├── mobile/
+        │       ├── pages/
+        │       ├── runners/
+        │       ├── stepdefinitions/
+        │       ├── tests/
+        │       └── utilities/
+        │
+        └── resources/
+            ├── config/
+            └── features/
 ```
 
-## Prerequisites
+## Test Execution
 
-1. Install JDK 17.
-2. Install Maven 3.8+.
-3. Install Google Chrome for the UI example.
-4. For mobile testing, install Android Studio/Android SDK, create an Android emulator, and install Appium 2 with the UiAutomator2 driver.
-
-Check installations:
-
-```bash
-java -version
-mvn -version
-```
-
-## Run the project
-
-From the project root:
+The project uses Maven for build and test execution.
 
 ```bash
 mvn clean test
 ```
 
-The API test calls the public JSONPlaceholder demo API. The UI scenario uses the public SauceDemo demo website and its documented sample login. Network access is required.
+## Test Reports
 
-Cucumber reports are written under:
+Execution reports are generated under the Maven `target` directory.
 
-- `target/cucumber-reports/cucumber.html`
-- `target/cucumber-reports/cucumber.json`
+- Cucumber HTML Report: `target/cucumber-reports/cucumber.html`
+- Cucumber JSON Report: `target/cucumber-reports/cucumber.json`
+- TestNG/Surefire Reports: `target/surefire-reports/`
 
-TestNG/Surefire output is under `target/surefire-reports/`.
+## Project Objective
 
-## Mobile test setup
+The primary objective of this framework is to integrate UI automation, API automation and mobile automation into a common testing architecture.
 
-The Appium sample is disabled by default so that the standard suite does not fail when no emulator is configured.
-
-1. Start Appium server, normally at `http://127.0.0.1:4723`.
-2. Start an Android emulator or connect a test device.
-3. Set the environment variables `APPIUM_SERVER_URL`, `ANDROID_DEVICE_NAME`, and `ANDROID_APP_PATH`.
-4. Review `mobile/AndroidSmokeTest.java`, enable the TestNG test, and run it separately after providing a valid APK path.
-
-This starter does not include an APK. Use an application that you are authorised to test.
-
-## Framework design
-
-- **POM:** `LoginPage` keeps page locators and page actions separate from test steps.
-- **BDD:** `login.feature` describes behaviour in Given/When/Then.
-- **Cucumber + TestNG:** `RunCucumberTest` executes feature scenarios through TestNG.
-- **API:** `UserApiTest` demonstrates GET request and response assertions with RestAssured.
-- **Failure handling:** Cucumber hook captures a browser screenshot on a failed scenario when a driver is active.
-- **Mobile:** `AndroidSmokeTest` shows Appium Android driver setup; device configuration is environment-specific.
-
-## Before submission
-
-- Run `mvn clean test` and confirm the actual result.
-- Add screenshots of real test execution if requested.
-- Update this README with your environment and genuine results.
-- Do not commit passwords, tokens, private URLs or personal data.
+The framework demonstrates the application of automation testing concepts, reusable design patterns, behaviour-driven test scenarios, API validation, mobile automation and structured test reporting using Java-based automation technologies.
