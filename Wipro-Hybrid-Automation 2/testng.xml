@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Hybrid Automation Suite" verbose="1">
+    <test name="API and Cucumber Tests">
+        <classes>
+            <class name="com.wipro.automation.runners.RunCucumberTest"/>
+            <class name="com.wipro.automation.api.UserApiTest"/>
+        </classes>
+    </test>
+</suite>
